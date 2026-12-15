@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>DISCOM Net-Metering Tracker · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for rooftop solar installers that tracks net-metering applications through a distribution licensee's stages, runs the SLA clock against the party actually holding the application, and keeps an append-only history that supports a delay complaint. Ships with no DISCOM's stages, fees or timelines: you enter your own licensee's published procedure.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Net-Metering Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Rooftop solar · India</p>
+    <h1>Net-metering applications, and whose court each one is in</h1>
+    <p class="lede">An installer with fifty pending connections is waiting on several distribution licensees at once, each with its own forms, fees, inspection stages and timelines. The hard part is not the list — it is being able to say, about one application on one date, that the delay was the licensee's and not yours. That is what this tool computes, and it refuses to compute it from numbers it made up.</p>
+    <div class="who">
+      <span class="pill">Rooftop solar installers and EPCs, 10–100 pending connections</span>
+      <span class="pill reg">DISCOM net-metering regulations · CEA · Electricity Act, 2003</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It follows each net-metering application through the stages your licensee's own procedure sets out — application and feasibility, technical approval, the net-metering agreement, installation, inspection, the meter, commissioning — and keeps three things against each one: an append-only history of what happened and when, a document checklist derived from that history, and an SLA clock.</p>
+
+    <p><strong>The SLA clock is the part worth having.</strong> Any spreadsheet can show that an application has been open for seventy days. What a spreadsheet cannot do is tell you how many of those seventy days are the licensee's. If the DISCOM asked for a structural stability certificate on day five and your site team took three weeks to produce it, those three weeks are yours. A complaint built on the whole seventy days collapses the moment the licensee opens its own file; a complaint built on the licensee's own days does not.</p>
+
+    <p>So the clock accrues against whoever is actually holding the application. You record a hold when the licensee asks you for something, and a hand-back when you supply it; the days in between accrue to you, are shown separately, and are <strong>excluded from the comparison against the licensee's timeline</strong>. A stage that is your own work — installing the plant — has its clock measured against you, which is the same rule applied honestly in the other direction.</p>
+
+    <p><strong>And it refuses to pass a stage it cannot judge.</strong> A stage with no timeline entered reads <em>no SLA set</em>, never <em>on time</em>. A stage the application has moved past with nothing recorded against it reads <em>no record for this stage</em>, and says in as many words that the tool makes no finding either way. Those two states are the whole reason a tracker like this can be trusted: the dangerous bug in software of this kind is not a wrong number, it is an empty one that reads as a clean bill of health.</p>
+
+    <h2>Who it's for</h2>
+    <p>Rooftop solar installers and small EPCs in India running ten to a hundred pending connections, where the final payment on a job is stuck behind a commissioning certificate and nobody can say with confidence which applications are genuinely late and which are waiting on the installer's own paperwork. It is just as useful for one person with a notebook as for an office with a coordinator, and it is useful across licensees, because the licensee's procedure is data rather than code.</p>
+
+    <h2>Why it ships with no DISCOM in it</h2>
+    <p>This is the most important thing on this page. <strong>The tool contains no distribution licensee's stages, no fees, no form numbers and no timelines, and it never will.</strong></p>
+    <p>India has dozens of distribution licensees. Each publishes its own net-metering procedure; the connectivity and metering requirements behind them sit under the <strong>Electricity Act, 2003</strong> and the technical standards published by the <strong>Central Electricity Authority</strong>, while the commercial terms — the stages, the timelines, the application and processing fees, the form numbers — come from <strong>each state electricity regulatory commission's own net-metering or rooftop solar regulations</strong> and the licensee's procedure under them. Those regulations are amended; tariff orders and schedules of charges change every year or two.</p>
+    <p>A figure invented here would be wrong for almost every user and would be believed anyway, because a number printed inside a tool looks like a fact. A sibling tool in this catalogue reached the same conclusion about seeded example files: an operator who downloads an example copies its numbers, and an authoritative-looking wrong value is far worse than an empty field somebody has to fill. So there is no example profile either. What the tool shows you is the <em>shape</em>: the fields a stage has, with every value blank, downloadable as JSON or loadable straight into the editor.</p>
+    <p>You read your licensee's published procedure, you type the stages and the timelines into the profile, and <strong>beside each figure you type where you read it</strong>. Until you have ticked "I have checked this against the current procedure" for every figure, the tool stamps <strong>DRAFT</strong> on that application's findings, on the screen and on anything you export, and lists each unconfirmed figure with the source you gave. That stamp is structural: there is no setting that turns it off while a figure is unconfirmed.</p>
+
+    <h2>A worked example</h2>
+    <p>Suppose you have entered your licensee's feasibility stage with <strong>a timeline of fifteen days, read from its own published procedure, and ticked as confirmed</strong> — the figure is yours, not the tool's; fifteen is used here only to make the arithmetic visible. You record:</p>
+    <pre>5 January    stage started        (acknowledgement date on the receipt)
+10 January   held for applicant   (DISCOM asked for a structural stability certificate)
+4 February   returned to DISCOM   (certificate submitted)
+10 February  stage completed      (feasibility approval issued)</pre>
+    <p>Thirty-six calendar days passed. The tool reports:</p>
+    <pre>Feasibility study: started 2026-01-05, completed 2026-02-10.
+16 days ran against the DISCOM, against an SLA of 15 days from the
+&lt;your licensee&gt; profile — 1 day over. A further 20 days are not counted,
+because over those days the application was with you (the applicant or
+installer). SLA source: &lt;what you typed&gt;.</pre>
+    <p>One day over, not twenty-one. That is a finding you can put in a letter. Record the same application with no hold entered and you would be claiming twenty-one days the licensee did not owe you — which is how a complaint gets dismissed and how an installer loses credibility with an office they have to go back to next month.</p>
+    <p>Note the day counting: elapsed calendar days, so a stage opened and closed on the same day took nought days. Weekends, public holidays and any "working days" convention are deliberately <em>not</em> applied, because what counts as a working day differs by licensee and state and the tool has no honest basis for guessing.</p>
+
+    <h2>The history is the record</h2>
+    <p>An application's history is what a delay complaint actually rests on, so it is append-only. There is no edit path and no delete path — not in the interface, not in the API, not anywhere. A mistake is corrected by appending a new entry that names the entry it supersedes; both stay visible, the superseded one struck through and marked. An entry can also be voided, which keeps it on the record and stops it counting.</p>
+    <p>Every entry carries two separate, separately labelled dates: <strong>the date it happened</strong>, which you assert from the paper in front of you, and <strong>the recording time</strong>, which this tool sets and you cannot. A history therefore cannot be back-dated, and nothing in the future can be asserted at all. Every stage position, every day count and every document tick is derived by replaying that history; no running total is stored anywhere, which is why appending a correction today changes every number that depended on what it corrected.</p>
+    <p>The tool also refuses entries that cannot have happened — a stage completed before it started, a hand-back with nothing outstanding, a second start date, anything recorded against a stage that is already complete — because each of those would produce a confident, wrong day count.</p>
+
+    <h2>The "per-customer status link", honestly</h2>
+    <p>A customer wants to see where their application has got to. A hosted status link would need a server, and this tool has none: it binds to the loopback address of the machine it runs on and makes no outbound connection of any kind. There is no cloud component in this catalogue and there is not going to be one.</p>
+    <p>So what the tool produces is a <strong>snapshot</strong>: one self-contained HTML file, with no stylesheet, script, image or font outside itself, which states on its own face the date it was prepared, says in its first paragraph that it is not a live page and that nothing in it can be refreshed, and tells the customer to ask you for a newer one. It carries every stage, the finding on each, the day split, what is outstanding from the customer's side, and the DRAFT stamp and the list of unconfirmed figures if any apply. There is also a short text version for pasting into a message, and a button that opens WhatsApp on your own device with that text ready — you read it and send it. <strong>The tool never marks anything as sent, because it has no way of knowing.</strong></p>
+    <p>The exported file's name carries no customer identifier: not the name, not the consumer number, not your own job reference. These files end up in mail folders and download directories, where the file name is the part that is readable without opening it.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o discom-net-metering-tracker .
+./discom-net-metering-tracker
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./discom-net-metering-tracker -addr 127.0.0.1:20332 -data ~/net-metering.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:20332/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>DISCOM profiles</strong>: load the empty shape, rename its stages to your licensee's own, delete the ones it does not have, add the ones it does, and fill in the timelines, fees, forms and document lists from its published procedure with a note of where you read each figure. Then add your connections and start recording.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your profiles, your applications and their histories. It is written with owner-only permissions (mode 600) and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file. If the file is unreadable the tool <em>stops</em> rather than starting with an empty register, because an empty register would look like an installer with no pending connections.</p>
+    <p><strong>That file holds personal data</strong>: your customers' names, their service addresses, their consumer numbers and their phone numbers. Anyone who can read the file, or any copy or backup of it, can read all of that — which means you, anyone with your login, anyone with administrator rights on that machine, and anywhere you copy it to. Nothing is sent anywhere: the interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any DISCOM portal.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>A clock that knows whose court it is in</h3>
+        <p>Days accrue to whoever is holding the application. A hold pauses the licensee's clock from the date you record; a hand-back resumes it. The excluded days are shown, not hidden, so the split can be checked.</p>
+      </div>
+      <div class="feat">
+        <h3>Verdicts that name their basis</h3>
+        <p>Every finding names the stage, the day count, the SLA it was compared against, the profile that SLA came from, the party the clock ran against, and the source you gave. Never a bare yes or no.</p>
+      </div>
+      <div class="feat">
+        <h3>No SLA set is not on time</h3>
+        <p>A stage with no timeline entered says so and makes no finding. A stage the application passed with nothing recorded says so too. An empty result never reads as a clean bill of health.</p>
+      </div>
+      <div class="feat">
+        <h3>Append-only history</h3>
+        <p>No edit, no delete, no back-dating. Corrections are new entries that name what they supersede; both stay visible. The asserted date and the recording time are separate fields.</p>
+      </div>
+      <div class="feat">
+        <h3>Your licensee's profile, not ours</h3>
+        <p>Stages, parties, timelines, fees, forms and document checklists, entered by you against named sources. Add stages freely; a stage a history refers to cannot be renamed or removed.</p>
+      </div>
+      <div class="feat">
+        <h3>A DRAFT stamp you cannot wave away</h3>
+        <p>Any figure without a confirmed source stamps every finding on that application as provisional, on screen and in the customer's copy, and lists itself with the source you gave.</p>
+      </div>
+      <div class="feat">
+        <h3>A status snapshot, not a link</h3>
+        <p>One self-contained file stating the date it was prepared and that it is not live. Plus a short text version and a prepared WhatsApp message you send yourself. Nothing is ever shown as sent.</p>
+      </div>
+      <div class="feat">
+        <h3>A board that leads with the worst</h3>
+        <p>Every connection ordered by breaches first, then by what cannot be judged, then by days with the licensee. An application whose profile has gone missing is reported at the top, not dropped.</p>
+      </div>
+      <div class="feat">
+        <h3>Whole paise, whole watts</h3>
+        <p>Fees are integer paise and plant ratings integer watt-peak, with the unit in the data model and on the screen. No floating point touches either. A part sum says it is partial.</p>
+      </div>
+    </div>
+
+    <h2>Where we stopped short</h2>
+    <details class="assumptions">
+      <summary>Every figure this tool does not have, and why</summary>
+      <p><strong>No timelines.</strong> Not one. Net-metering timelines are set by each state electricity regulatory commission's regulations and the licensee's procedure under them, differ by licensee and by connection category, and are amended. The tool holds the days you entered, against the source you named.</p>
+      <p><strong>No fees.</strong> Application, processing, meter and testing charges come from tariff orders and schedules of charges that change. The tool adds up what you entered and tells you when the total is partial because some stage has no fee entered.</p>
+      <p><strong>No form or annexure numbers.</strong> Each licensee numbers its own forms. The field is free text for you to copy from the form in front of you.</p>
+      <p><strong>No document checklists.</strong> What a licensee asks for at each stage is in its own procedure. The checklist is yours to type; the tool's job is to track which items are in hand, from your own entries.</p>
+      <p><strong>No stage list, beyond a blank shape.</strong> The empty template's stage names are the generic sequence that net-metering procedures broadly follow — feasibility, agreement, installation, inspection, meter, commissioning. They are starting labels to rename, not a claim about any licensee's process, and they carry no figures of any kind.</p>
+      <p><strong>No working-day calendar.</strong> Day counts are elapsed calendar days. If your procedure counts working days, read the counts accordingly; the tool will not guess at a state's holiday list.</p>
+      <p><strong>No subsidy, no tariff, no generation estimate.</strong> This tool tracks an application through an office. It computes nothing about what the plant will produce or what the connection will earn.</p>
+      <p><strong>No regulation quoted by number.</strong> The <strong>Electricity Act, 2003</strong> and the <strong>Central Electricity Authority</strong> are named on this page because they are the statute and the body the framework sits under. No specific regulation, notification, circular, schedule or form number appears anywhere in this tool, because we will not print a citation we cannot stand behind. The citations in your register are the ones you typed.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>This is a record-keeping and arithmetic tool, not legal advice and not a filing service.</strong> It submits nothing on your behalf, it is connected to no DISCOM system, and it knows only what you typed in: an application you did not add cannot appear, a stage you did not record cannot be judged, and a date typed wrongly stays wrong.</p>
+      <p>It does not make anyone compliant, certified or eligible, and a breach it reports is a finding against the timeline <em>you</em> entered from the source <em>you</em> named — not a determination by any authority. Confirm every stage, timeline, fee, form and document with your own distribution licensee's current published procedure, and with the regulations your state commission has made, before you act on anything here or send it to anybody.</p>
+      <p>The data file holds your customers' personal details. Treat it like any other file that does.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

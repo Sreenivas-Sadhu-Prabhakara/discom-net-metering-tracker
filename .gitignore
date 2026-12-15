@@ -1,0 +1,20 @@
+# the built binary
+/discom-net-metering-tracker
+/discom-net-metering-tracker.exe
+
+# the register — these are somebody's customers, their addresses and their
+# consumer numbers. Never commit them.
+*-data.json
+*-data.json.tmp-*
+net-metering-status-snapshot.html
+discom-profile-template.json
+
+# working directory for local runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

@@ -1,0 +1,144 @@
+/* DISCOM Net-Metering Tracker — the few components the shared kit does not
+   carry: the counts strip, the verdict chip, the stage card with its basis
+   line, the append-only history table and the stage editor. Everything is
+   built from the kit's own tokens so light and dark both work without a second
+   set of colours. The page carries no style attribute anywhere: the document's
+   policy allows no inline styles, so every variant is a class. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 76ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.btn:disabled:hover { filter: none; }
+a.btn { text-decoration: none; display: inline-block; }
+a.btn:hover { text-decoration: none; }
+
+.siteline { display: grid; grid-template-columns: 190px 1fr; gap: 14px; align-items: end; margin: 22px 0 0; }
+.siteline .field { margin: 0; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 110px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); }
+.counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); }
+.counts .c.amber .n { color: var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); }
+.counts .c.green .n { color: var(--ok); }
+.counts .c.grey { border-left: 3px solid var(--line-2); }
+
+/* verdict chip */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.red::before { background: var(--bad); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.amber::before { background: var(--warn); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.green::before { background: var(--ok); }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table.board { min-width: 860px; }
+table.board td.mono, table.hist td.mono { font-family: var(--mono); font-size: .8rem; }
+table.board td .sub2, table.hist td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); }
+table.board tr.bad td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+table.board td.acts { white-space: nowrap; }
+table.board button, table.hist button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px;
+  border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.board button:hover { color: var(--ink); border-color: var(--ink-3); }
+
+table.hist { min-width: 760px; }
+table.hist tr.superseded td { color: var(--ink-3); text-decoration: line-through; }
+table.hist tr.superseded td.why { text-decoration: none; }
+table.hist tr.correction td.what { font-weight: 700; color: var(--tool-text); }
+table.hist td.when { font-family: var(--mono); font-size: .76rem; color: var(--ink-3); }
+
+/* the DRAFT / warning banners */
+.banner { font-size: .87rem; border-radius: 8px; padding: 12px 14px; margin: 0 0 14px;
+  border: 1px solid var(--line); border-left: 3px solid var(--warn);
+  background: var(--surface-2); color: var(--ink-2); }
+.banner.red { border-left-color: var(--bad); }
+.banner strong { color: var(--ink); }
+
+/* stage card */
+.stage { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 14px 16px; margin: 10px 0; border-left: 3px solid var(--line-2); }
+.stage.breach { border-left-color: var(--bad); }
+.stage.nosla, .stage.gap { border-left-color: var(--warn); }
+.stage.live { border-left-color: var(--tool); }
+.stage.done { border-left-color: var(--ok); }
+.stage .head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.stage .head .order { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); }
+.stage .head .name { font-weight: 700; }
+.stage dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px 16px; margin: 12px 0 0; }
+.stage dl div { min-width: 0; }
+.stage dt { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.stage dd { margin: 1px 0 0; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.stage dd.late { color: var(--bad); font-weight: 700; }
+.stage .because { margin: 12px 0 0; font-size: .85rem; color: var(--ink-2); }
+.stage .docs { margin: 10px 0 0; font-size: .83rem; color: var(--ink-2); }
+.stage .docs ul { margin: 5px 0 0; padding-left: 18px; }
+.stage .docs li { margin: 2px 0; }
+.stage .docs li.ready { color: var(--ink-3); }
+.stage .docs li.extra { color: var(--warn); }
+
+/* profile list and stage editor */
+.plist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 0 0 8px; }
+.pcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 12px 14px; }
+.pcard h4 { margin: 0 0 3px; font-size: .92rem; }
+.pcard p { margin: 0 0 9px; font-size: .8rem; color: var(--ink-3); }
+.pcard .acts { display: flex; gap: 8px; }
+.pcard button { font: inherit; font-size: .78rem; cursor: pointer; padding: 5px 11px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.pcard button:hover { color: var(--ink); border-color: var(--ink-3); }
+.pcard button.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+.sedit { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 14px 16px; margin: 10px 0; border-top: 3px solid var(--tool); }
+.sedit .top { display: flex; gap: 10px; align-items: baseline; }
+.sedit .top .order { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); }
+.sedit .top button { font: inherit; font-size: .76rem; cursor: pointer; margin-left: auto; padding: 4px 9px;
+  border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.sedit .top button:hover { color: var(--bad); border-color: var(--bad); }
+.sedit .tick { display: flex; gap: 9px; align-items: baseline; font-size: .84rem; color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--surface-2);
+  cursor: pointer; margin: 0 0 12px; }
+.sedit .tick input { margin: 0; flex: none; }
+.sedit .tick.unconfirmed { border-left: 3px solid var(--warn); }
+
+#status-preview { white-space: pre-wrap; margin-top: 14px; }
+#data-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26ch; }
+#data-file-2 { overflow-wrap: anywhere; }
+
+@media (max-width: 620px) {
+  /* Two date inputs side by side are unreadable at phone width, and a date
+     input will not shrink below its own controls. */
+  .row2, .row3, .siteline { grid-template-columns: 1fr; }
+  .counts .c { flex-basis: calc(50% - 5px); }
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+  .stage dl { grid-template-columns: 1fr 1fr; }
+}
+
+@media print {
+  .tabs, .flash, .siteline, .btnrow { display: none; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .stage { break-inside: avoid; }
+  .hero .lede, .hero .who { display: none; }
+  .panel p.hint { display: none; }
+}

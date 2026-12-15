@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>DISCOM Net-Metering Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Net-Metering Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Rooftop solar · India</p>
+    <h1>Net-metering applications, and whose court each one is in</h1>
+    <p class="lede">Ten to a hundred pending connections across distribution licensees that each have their own forms, fees, inspection stages and timelines. This keeps every application's stages and documents in one place, runs the SLA clock against the party actually holding the application, and produces a status snapshot you can send the customer.</p>
+    <div class="who">
+      <span class="pill">Rooftop solar installers and EPCs</span>
+      <span class="pill reg">DISCOM net-metering regulations · CEA</span>
+      <span class="pill">Runs on your machine, sends nothing</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look back at where things stood</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field">
+      <label for="app-pick">Application <span class="hint">pick one to open it</span></label>
+      <select id="app-pick"><option value="">— none yet —</option></select>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">All connections</button>
+    <button type="button" data-tab="one" aria-pressed="false">The open application</button>
+    <button type="button" data-tab="new" aria-pressed="false">Add a connection</button>
+    <button type="button" data-tab="profile" aria-pressed="false">DISCOM profiles</button>
+    <button type="button" data-tab="data" aria-pressed="false">Your data &amp; what this tool will not do</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── board ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>Every pending connection, worst first</h2>
+    <div class="counts" id="counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board-table">
+        <thead>
+          <tr>
+            <th>Reference</th><th>Applicant</th><th>DISCOM</th><th>Current stage</th>
+            <th>Ball with</th><th class="num">Days DISCOM</th><th class="num">Days you</th>
+            <th>Findings</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No connections yet. Enter your DISCOM's stages under <strong>DISCOM profiles</strong> first, then add a connection.</p>
+    <p class="note">A zero in the breach column is not a clean bill of health. Read it next to the columns beside it: stages with no SLA entered cannot be judged at all, stages with no entry in the history are gaps rather than successes, and an unconfirmed figure makes every finding on that application provisional.</p>
+  </section>
+
+  <!-- ───────── one application ───────── -->
+  <section class="card panel" id="panel-one" hidden>
+    <div id="one-empty">
+      <h2>No application open</h2>
+      <p class="hint">Pick one above, or add a connection.</p>
+    </div>
+    <div id="one-body" hidden>
+      <h2 id="one-title">Application</h2>
+      <div id="one-draft"></div>
+      <div id="one-warnings"></div>
+      <div class="result-primary" id="one-headline"></div>
+
+      <h3 class="sub">Stage by stage</h3>
+      <div id="one-stages"></div>
+
+      <h3 class="sub">Record what happened</h3>
+      <p class="hint">Entries are appended and never changed. A mistake is corrected by appending a correction that names the entry it replaces; both stay on the record. The date you enter is the date on the paper — the tool records separately, and by itself, when you typed it in.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="ev-kind">What happened</label>
+          <select id="ev-kind"></select>
+        </div>
+        <div class="field">
+          <label for="ev-stage">Stage</label>
+          <select id="ev-stage"><option value="">— pick a stage —</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="ev-date">Date it happened <span class="hint">not today's date unless it happened today</span></label>
+          <div class="inp"><input type="date" id="ev-date"></div>
+        </div>
+        <div class="field">
+          <label for="ev-doc">Document <span class="hint">for a hold or a tick</span></label>
+          <div class="inp"><input type="text" id="ev-doc" placeholder="e.g. structural stability certificate"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="ev-by">Entered by <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="ev-by" placeholder="your name or initials"></div>
+        </div>
+        <div class="field">
+          <label for="ev-supersedes">Corrects entry number <span class="hint">leave blank unless this fixes an earlier entry</span></label>
+          <div class="inp"><input type="number" id="ev-supersedes" min="1" step="1"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ev-note">Note</label>
+        <div class="inp"><input type="text" id="ev-note" placeholder="reference number, who you spoke to, why this corrects an earlier entry"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="ev-add">Append this entry</button>
+        <button class="btn ghost" type="button" id="ev-void">Void the entry numbered above</button>
+      </div>
+
+      <h3 class="sub">History, exactly as recorded</h3>
+      <div class="tablewrap">
+        <table class="breakdown" id="history-table">
+          <thead><tr><th class="num">#</th><th>What</th><th>Stage</th><th>Date it happened</th><th>Recorded by this tool at</th><th>Detail</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty" id="history-empty" hidden>Nothing recorded against this application yet.</p>
+
+      <h3 class="sub">Send the customer where it stands</h3>
+      <p class="note"><strong>There is no status link and there cannot be one.</strong> This tool has no server and makes no outbound connection, so nothing about this application is hosted anywhere and nothing can be refreshed by anybody. What you can send is a snapshot: a single self-contained file, true as at the date on it, which says so on its own face. If the customer wants a newer position, they ask you and you send a newer snapshot.</p>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="dl-status">Download the status snapshot</button>
+        <button class="btn ghost" type="button" id="copy-status">Copy a short update to paste</button>
+        <a class="btn ghost" id="wa-status" href="#" rel="noopener">Open WhatsApp with the update</a>
+      </div>
+      <p class="hint" id="wa-hint"></p>
+      <pre id="status-preview" hidden></pre>
+
+      <h3 class="sub">The connection</h3>
+      <div class="row2">
+        <div class="field"><label for="c-name">Applicant's name</label><div class="inp"><input type="text" id="c-name"></div></div>
+        <div class="field"><label for="c-consumer">Consumer number</label><div class="inp"><input type="text" id="c-consumer"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-phone">Phone <span class="hint">for the WhatsApp link only</span></label><div class="inp"><input type="text" id="c-phone" placeholder="91XXXXXXXXXX"></div></div>
+        <div class="field"><label for="c-capacity">Plant rating in watt-peak <span class="hint">whole watts: 5.4 kWp is 5400</span></label><div class="inp"><input type="number" id="c-capacity" min="0" step="1"></div></div>
+      </div>
+      <div class="field"><label for="c-address">Service address</label><div class="inp"><input type="text" id="c-address"></div></div>
+      <div class="btnrow"><button class="btn ghost" type="button" id="c-save">Correct these details</button></div>
+      <p class="hint">Contact details are correctable because a misspelt name helps nobody. Everything that bears on a delay — every date, every handover — is in the history above and cannot be edited by anyone, including you.</p>
+    </div>
+  </section>
+
+  <!-- ───────── new application ───────── -->
+  <section class="card panel" id="panel-new" hidden>
+    <h2>Add a connection</h2>
+    <p class="hint">An application needs a DISCOM profile, because without one there are no stages to be at and no timeline to measure against. Enter the profile first.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="n-ref">Your reference <span class="hint">your own job or file number</span></label>
+        <div class="inp"><input type="text" id="n-ref" placeholder="e.g. 2026-041"></div>
+      </div>
+      <div class="field">
+        <label for="n-profile">DISCOM profile</label>
+        <select id="n-profile"><option value="">— no profile entered yet —</option></select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="n-name">Applicant's name</label><div class="inp"><input type="text" id="n-name"></div></div>
+      <div class="field"><label for="n-consumer">Consumer number</label><div class="inp"><input type="text" id="n-consumer"></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="n-phone">Phone</label><div class="inp"><input type="text" id="n-phone" placeholder="91XXXXXXXXXX"></div></div>
+      <div class="field"><label for="n-capacity">Plant rating in watt-peak</label><div class="inp"><input type="number" id="n-capacity" min="0" step="1"></div></div>
+    </div>
+    <div class="field"><label for="n-address">Service address</label><div class="inp"><input type="text" id="n-address"></div></div>
+    <div class="field"><label for="n-opened">Opened on <span class="hint">optional</span></label><div class="inp"><input type="date" id="n-opened"></div></div>
+    <div class="btnrow"><button class="btn primary" type="button" id="n-add">Add the connection</button></div>
+  </section>
+
+  <!-- ───────── profiles ───────── -->
+  <section class="card panel" id="panel-profile" hidden>
+    <h2>DISCOM profiles — yours to enter, none shipped</h2>
+    <p class="note"><strong>This tool ships with no DISCOM's stages, fees, forms or timelines, and it never will.</strong> There are dozens of distribution licensees in India and each one publishes its own net-metering procedure; the timelines behind them are set by state electricity regulatory commission regulations that get amended, and the fees by tariff orders and schedules of charges that change. A figure this tool invented would be wrong for almost every user and would be believed anyway. So you read your licensee's own published procedure and type what it says, next to a note of where you read it — and the tool holds you to confirming each figure before it will drop the DRAFT stamp.</p>
+
+    <h3 class="sub">What a profile is made of</h3>
+    <p class="hint">Each stage carries: a name in the DISCOM's own words; whether the stage opens with the DISCOM or with you; the number of days the procedure allows, with the document you read it in; any fee, with the schedule it came from; the form or annexure called for; and the documents required. Every one of those is empty until you fill it.</p>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="dl-template">Download the empty shape as JSON</button>
+      <button class="btn ghost" type="button" id="load-template">Start a profile from the empty shape</button>
+    </div>
+
+    <h3 class="sub">Profiles you have entered</h3>
+    <div id="profile-list"></div>
+
+    <h3 class="sub" id="editor-title">Enter or edit a profile</h3>
+    <div class="row2">
+      <div class="field"><label for="p-name">DISCOM name <span class="hint">as the licensee writes it</span></label><div class="inp"><input type="text" id="p-name" placeholder="your distribution licensee"></div></div>
+      <div class="field"><label for="p-state">State</label><div class="inp"><input type="text" id="p-state"></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="p-source">Where you read this procedure</label><div class="inp"><input type="text" id="p-source" placeholder="the document, its number and its date"></div></div>
+      <div class="field"><label for="p-effective">Effective from <span class="hint">as the document gives it</span></label><div class="inp"><input type="date" id="p-effective"></div></div>
+    </div>
+    <div class="field"><label for="p-note">Note</label><div class="inp"><input type="text" id="p-note"></div></div>
+
+    <div id="stage-editor"></div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="p-add-stage">Add a stage</button>
+      <button class="btn primary" type="button" id="p-save">Save this profile</button>
+    </div>
+    <p class="hint">You can always add stages. A stage that an application's history already refers to cannot be renamed or removed — that would quietly delete part of a record.</p>
+  </section>
+
+  <!-- ───────── data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Your data, and what this tool will not do</h2>
+    <h3 class="sub">Where it is</h3>
+    <p>Everything is in one JSON file on this machine: <code id="data-file-2"></code>. It is written readable by the account that runs this tool and by nobody else on the machine. Back it up like any other business file.</p>
+    <p class="note"><strong>That file holds customers' names, service addresses, consumer numbers and phone numbers.</strong> Anyone who can read the file, or a backup of it, can read all of that. That means: you, anyone with your login, anyone with administrator rights on this machine, and anywhere you copy it to. The tool never sends it anywhere and never calls out.</p>
+    <h3 class="sub">What it will not do</h3>
+    <ul class="prose">
+      <li><strong>It will not give the customer a live link.</strong> There is no server and no hosting, so a page that updates itself cannot exist. You send a snapshot that states the date it was taken.</li>
+      <li><strong>It will not send a message.</strong> The WhatsApp button opens WhatsApp on your own device with the text prepared. Whether it was actually sent is between you and WhatsApp; this tool never shows anything as sent, because it does not know.</li>
+      <li><strong>It will not tell you a DISCOM's timeline.</strong> It holds the timelines you entered, against the sources you named, and marks the ones you have not confirmed.</li>
+      <li><strong>It will not say a stage was on time when there is no SLA to judge it by.</strong> It says there is no SLA set, which is a different thing.</li>
+      <li><strong>It will not make you compliant or your application eligible.</strong> It records what happened and does the arithmetic on it.</li>
+      <li><strong>It will not let anything be edited out of a history.</strong> No edit, no delete, no back-dating.</li>
+    </ul>
+    <h3 class="sub">How the day counting works</h3>
+    <p>Days are elapsed calendar days, so a stage opened and closed on one day took nought days. A stage's clock is split by whose court the application was in: from the moment you record a hold, the days accrue to you, and from the moment you record handing it back, they accrue to the DISCOM again. A stage's SLA is compared against the days of the party the stage belongs to — the DISCOM for a DISCOM stage, you for your own installation work — and the other party's days are shown separately and excluded. That is the whole point: a breach this tool reports is one you can stand behind.</p>
+    <p class="hint">Weekends, public holidays and any "working days" convention are not applied, because what counts as a working day differs by licensee and by state and the tool has no honest basis for guessing. If your procedure counts working days, read the day counts here as calendar days and allow for it.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of Open MSME · MIT licensed · no telemetry, no outbound calls</span>
+    <a href="https://sreenivas-sadhu-prabhakara.github.io/discom-net-metering-tracker/">About this tool</a>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
